@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>LUXE HOUSE 3D — Загородные резиденции под ключ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">LUXE HOUSE 3D</div>
+  <button class="btn btn-outline" onclick="toggleAdmin()">Админка</button>
+</header>
+
+<div class="container">
+  <!-- 1. Витрина 3D-рендеров -->
+  <div class="card viewer">
+    <span class="badge">Интерактивный просмотр фасадов</span>
+    <h2 id="houseTitle">Резиденция «Аврора»</h2>
+    <img id="renderImg" src="" alt="Загрузите рендеры в админке">
+    <div class="controls">
+      <button class="btn" onclick="setMode('day')">☀️ День</button>
+      <button class="btn btn-outline" onclick="setMode('night')">🌙 Вечер</button>
+      <button class="btn btn-outline" onclick="setMode('dark')">🌑 Тёмный фасад</button>
+    </div>
+    <div id="projectList" class="controls"></div>
+  </div>
+
+  <!-- 2. Преимущества компании -->
+  <div class="grid">
+    <div class="card">
+      <span class="badge">Договор</span>
+      <h2>Фиксированная смета</h2>
+      <p>Цена закрепляется в договоре до начала работ и не растёт в процессе стройки.</p>
+    </div>
+    <div class="card">
+      <span class="badge">Контроль</span>
+      <h2>Камеры 24/7 на участке</h2>
+      <p>Устанавливаем видеонаблюдение: следите за стройкой с телефона из любой точки мира.</p>
+    </div>
+    <div class="card">
+      <span class="badge">Надёжность</span>
+      <h2>Гарантия 10 лет</h2>
+      <p>Полная юридическая и техническая гарантия на фундамент, стены и кровлю.</p>
+    </div>
+  </div>
+
+  <!-- 3. Калькулятор и форма заявки -->
+  <div class="grid">
+    <div class="card">
+      <h2>Калькулятор строительства</h2>
+      <label>Площадь дома (м²):</label>
+      <input type="number" id="areaInput" value="150" min="50" oninput="calcPrice()">
+      <label>Комплектация:</label>
+      <select id="tierSelect" onchange="calcPrice()">
+        <option value="65000">Тёплый контур (65 000 ₽/м²)</option>
+        <option value="95000">White Box (95 000 ₽/м²)</option>
+        <option value="140000">Под ключ с дизайном (140 000 ₽/м²)</option>
+      </select>
+      <div class="price-box" id="totalPrice">9 750 000 ₽</div>
+    </div>
+
+    <div class="card">
+      <h2>Заказать расчёт и 3D-тур</h2>
+      <input type="text" id="clientName" placeholder="Ваше имя">
+      <input type="tel" id="clientPhone" placeholder="Телефон (+7...)">
+      <button class="btn" style="width:100%" onclick="sendLead()">Отправить заявку</button>
+      <p id="leadStatus" style="margin-top:10px; color:#d4af37;"></p>
+    </div>
+  </div>
+
+  <!-- 4. Этапы строительства -->
+  <div class="card">
+    <h2>Этапы строительства</h2>
+    <div class="grid">
+      <div>
+        <div class="step-num">01</div>
+        <h3>3D-проект и геология</h3>
+        <p>Изучаем грунт, подбираем фундамент и утверждаем 3D-визуализацию дома.</p>
+      </div>
+      <div>
+        <div class="step-num">02</div>
+        <h3>Фундамент и коробка</h3>
+        <p>Заливаем монолитную плиту, возводим стены и монтируем тёплую кровлю.</p>
+      </div>
+      <div>
+        <div class="step-num">03</div>
+        <h3>Инженерия и фасад</h3>
+        <p>Разводим электрику, отопление и выполняем премиальную отделку фасада.</p>
+      </div>
+      <div>
+        <div class="step-num">04</div>
+        <h3>Сдача ключей</h3>
+        <p>Убираем участок, подписываем акт приёмки и передаём ключи от дома.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Контакты -->
+  <div class="card">
+    <h2>Контакты и офис продаж</h2>
+    <div class="grid">
+      <div>
+        <p><b>Адрес:</b> г. Москва, Новорижское шоссе, 15 км, БЦ «Рига Ленд»</p>
+        <p><b>Режим работы:</b> Ежедневно с 10:00 до 20:00</p>
+      </div>
+      <div>
+        <p><b>Телефон:</b> +7 (495) 000-00-00</p>
+        <p><b>Почта:</b> info@luxehouse3d.ru</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Скрытая панель администратора -->
+  <div id="adminPanel" class="card hidden">
+    <h2>Панель администратора</h2>
+    <div class="grid">
+      <div>
+        <input type="text" id="newTitle" placeholder="Название проекта">
+        <label>Рендер — День:</label>
+        <input type="file" id="fileDay">
+        <label>Рендер — Вечер:</label>
+        <input type="file" id="fileNight">
+        <label>Рендер — Тёмный фасад:</label>
+        <input type="file" id="fileDark">
+        <button class="btn" onclick="addProject()">Сохранить проект</button>
+      </div>
+      <div>
+        <h3>Поступившие заявки</h3>
+        <div id="leadsList">Загрузка...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  LUXE HOUSE 3D © 2026. Проектирование и строительство загородных резиденций.
+</footer>
+
+<!-- Виджет ИИ-консультанта -->
+<button class="chat-btn" onclick="toggleChat()">💬 ИИ-консультант</button>
+
+<div id="chatBox" class="chat-box hidden">
+  <div class="chat-head">
+    <span>ИИ-менеджер LUXE HOUSE</span>
+    <span style="cursor:pointer" onclick="toggleChat()">✖</span>
+  </div>
+  <div id="chatMsgs" class="chat-msgs">
+    <div class="msg-bot">Здравствуйте! Подскажу цены, сроки или рассчитаю стоимость дома. Напишите ваш вопрос!</div>
+  </div>
+  <div class="chat-inp">
+    <input type="text" id="chatInput" placeholder="Ваш вопрос или телефон..." onkeydown="if(event.key==='Enter') sendChat()">
+    <button class="btn" onclick="sendChat()">➤</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
